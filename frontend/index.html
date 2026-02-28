@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CogniLearn AI - Unlock Your Learning Potential</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Formal Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <!-- Animated Floating Particles -->
+    <div class="floating-particles">
+        <span style="--i:1;"></span>
+        <span style="--i:2;"></span>
+        <span style="--i:3;"></span>
+        <span style="--i:4;"></span>
+        <span style="--i:5;"></span>
+        <span style="--i:6;"></span>
+        <span style="--i:7;"></span>
+        <span style="--i:8;"></span>
+        <span style="--i:9;"></span>
+        <span style="--i:10;"></span>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">
+                <i class="fas fa-brain"></i> CogniLearn AI
+            </h1>
+            <ul class="nav-menu">
+                <li><a href="/" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/quiz"><i class="fas fa-clipboard-check"></i> Quiz</a></li>
+                <li><a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="/analytics"><i class="fas fa-chart-pie"></i> Analytics</a></li>
+                <li><a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                <li><a href="/signup" class="btn-signup"><i class="fas fa-rocket"></i> Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <!-- Animated Background Elements -->
+        <div class="hero-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">🚀</span>
+                <span class="badge-text">AI-Powered Learning Platform</span>
+            </div>
+            
+            <h1 class="hero-title">
+                Unlock Your<br>
+                <span class="gradient-text">Learning Superpowers</span><br>
+                with AI 🧠✨
+            </h1>
+            
+            <p class="hero-subtitle">
+                Discover your unique learning style through intelligent, AI-powered assessments.<br>
+                Personalized insights. Real results. Your success starts here.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Students Analyzed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">97%</div>
+                    <div class="stat-label">ML Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Learning Patterns</div>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="/signup" class="cta-button cta-primary">
+                    <span>Start Your Journey</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="/quiz" class="cta-button cta-secondary">
+                    <span>Try Demo Quiz</span>
+                    <i class="fas fa-play"></i>
+                </a>
+            </div>
+
+            <div class="trust-badges">
+                <span><i class="fas fa-shield-alt"></i> 100% Free</span>
+                <span><i class="fas fa-lock"></i> Secure</span>
+                <span><i class="fas fa-robot"></i> AI-Powered</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="features-section">
+            <div class="section-header">
+                <span class="section-badge">🌟 Features</span>
+                <h2 class="section-title">Supercharge Your Learning</h2>
+                <p class="section-subtitle">Cutting-edge AI technology meets personalized education</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">📊</div>
+                    </div>
+                    <h3>Smart Analytics</h3>
+                    <p>Advanced behavioral tracking powered by K-Means ML clustering to understand your unique learning patterns.</p>
+                    <div class="feature-link">
+                        <a href="/analytics">Explore <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🎯</div>
+                    </div>
+                    <h3>Pattern Recognition</h3>
+                    <p>Identify whether you're a Quick, Methodical, Visual, or Struggling learner with 97% accuracy!</p>
+                    <div class="feature-link">
+                        <a href="/dashboard">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">💡</div>
+                    </div>
+                    <h3>Personalized Tips</h3>
+                    <p>Get AI-generated recommendations tailored to your specific learning style and performance metrics.</p>
+                    <div class="feature-link">
+                        <a href="/dashboard">Get Tips <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">📈</div>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Visualize your improvement with beautiful, interactive charts and real-time performance dashboards.</p>
+                    <div class="feature-link">
+                        <a href="/dashboard">Track Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🔥</div>
+                    </div>
+                    <h3>Distraction Analysis</h3>
+                    <p>Identify weak spots with heatmap visualization and overcome challenges with targeted strategies.</p>
+                    <div class="feature-link">
+                        <a href="/analytics">Analyze <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">🤖</div>
+                    </div>
+                    <h3>ML-Powered AI</h3>
+                    <p>Scikit-learn based machine learning that continuously improves with every student interaction.</p>
+                    <div class="feature-link">
+                        <a href="/quiz">Try It <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-glow"></div>
+            <h2>Ready to Transform Your Learning? 🌟</h2>
+            <p>Join students worldwide using AI to unlock their full potential!</p>
+            <a href="/signup" class="cta-button cta-primary">
+                <span>Get Started Free</span>
+                <i class="fas fa-sparkles"></i>
+            </a>
+            <p class="cta-note">No credit card required • 100% Free Forever</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-brain"></i> CogniLearn AI</h3>
+                <p>Empowering learners with AI-driven insights</p>
+            </div>
+            <div class="footer-links">
+                <a href="/"><i class="fas fa-home"></i> Home</a>
+                <a href="/quiz"><i class="fas fa-clipboard-check"></i> Quiz</a>
+                <a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="/analytics"><i class="fas fa-chart-pie"></i> Analytics</a>
+            </div>
+            <div class="footer-bottom">
+                <p>Made with ❤️ by the Innoverse Team | Hackathon 2026</p>
+                <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 0.5rem;">
+                    <i class="fas fa-robot"></i> Powered by K-Means ML Clustering & Django REST Framework
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}?v=3"></script>
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Parallax effect for circles
+        document.addEventListener('mousemove', (e) => {
+            const circles = document.querySelectorAll('.circle');
+            circles.forEach((circle, index) => {
+                const speed = (index + 1) * 0.02;
+                const x = (e.clientX * speed);
+                const y = (e.clientY * speed);
+                circle.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

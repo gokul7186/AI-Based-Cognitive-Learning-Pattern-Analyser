@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - CogniLearn AI</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Formal Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🧠 CogniLearn AI</h1>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/quiz" class="active">Take Quiz</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/analytics">Analytics</a></li>
+            </ul>
+            <button id="dark-mode-toggle" class="theme-toggle" onclick="toggleDarkMode()">
+                🌙 Dark Mode
+            </button>
+        </div>
+    </nav>
+
+    <main class="container quiz-container">
+        <div class="quiz-header">
+            <h1>🎯 Advanced Cognitive Pattern Quiz</h1>
+            <p>Complete this comprehensive quiz to analyze your learning patterns using AI/ML</p>
+            <div class="quiz-info">
+                <span class="info-badge">✨ 10 Questions</span>
+                <span class="info-badge">🤖 ML-Powered Analysis</span>
+                <span class="info-badge">📊 K-Means Clustering</span>
+                <span class="info-badge">🎮 Fun Brain Breaks</span>
+                <span class="info-badge">👁️ Focus Tracking</span>
+            </div>
+        </div>
+
+        <div id="student-input-section" class="card">
+            <h3>Enter Your Name to Begin</h3>
+            <input type="text" id="studentName" placeholder="Your full name" class="input-field">
+            <button onclick="startQuiz()" class="btn-primary">Start Advanced Quiz</button>
+        </div>
+
+        <div id="quiz-section" class="card" style="display: none;">
+            <div class="quiz-progress">
+                <span id="question-number">Question 1 of 10</span>
+                <div class="progress-bar">
+                    <div id="progress" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <h2 id="question-text"></h2>
+                <div id="options-container" class="options-grid"></div>
+            </div>
+
+            <div class="quiz-timer">
+                <span>⏱️ Time: <span id="timer">0</span>s</span>
+            </div>
+        </div>
+
+        <!-- Brain Break Section -->
+        <div id="brain-break-section" class="card brain-break-card" style="display: none;">
+            <div class="brain-break-header">
+                <h2>🎮 Brain Break Time! 🧠</h2>
+                <p>Take a quick break to recharge! Play a mini-game to stay focused.</p>
+            </div>
+
+            <div class="break-tabs">
+                <button class="break-tab active" onclick="switchBreakGame('memory')">🔲 Memory Game</button>
+                <button class="break-tab" onclick="switchBreakGame('breathe')">🌬️ Breathe</button>
+                <button class="break-tab" onclick="switchBreakGame('fact')">💡 Fun Fact</button>
+            </div>
+
+            <!-- Memory Game -->
+            <div id="memory-game" class="break-game active">
+                <h3>Match the Pairs!</h3>
+                <p>Click on cards to find matching pairs</p>
+                <div id="memory-cards" class="memory-grid"></div>
+                <div style="margin-top: 1rem;">
+                    <span id="memory-moves">Moves: 0</span> | 
+                    <span id="memory-matches">Matches: 0/4</span>
+                </div>
+            </div>
+
+            <!-- Breathing Exercise -->
+            <div id="breathe-game" class="break-game">
+                <h3>Breathing Exercise 🌬️</h3>
+                <p>Follow the circle to relax your mind</p>
+                <div class="breathe-circle" id="breathe-circle">
+                    <span id="breathe-text">Breathe In</span>
+                </div>
+                <button onclick="startBreathing()" class="btn-secondary" id="breathe-btn">Start Exercise</button>
+            </div>
+
+            <!-- Fun Fact -->
+            <div id="fact-game" class="break-game">
+                <h3>💡 Did You Know?</h3>
+                <div class="fun-fact-box">
+                    <p id="fun-fact-text"></p>
+                </div>
+                <button onclick="loadNewFact()" class="btn-secondary">Show Another Fact</button>
+            </div>
+
+            <button onclick="continueLearning()" class="btn-primary" style="margin-top: 2rem;">Continue Learning →</button>
+        </div>
+
+        <div id="results-section" class="card" style="display: none;">
+            <h2>🎉 Quiz Completed!</h2>
+            <div class="ml-badge">
+                <span>🤖 Analyzed using K-Means Clustering ML Model</span>
+            </div>
+            <div class="results-stats">
+                <div class="stat-card">
+                    <h3>Score</h3>
+                    <p class="stat-value" id="score">0/10</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Accuracy</h3>
+                    <p class="stat-value" id="accuracy">0%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Avg Time</h3>
+                    <p class="stat-value" id="avgTime">0s</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Learning Pattern</h3>
+                    <p class="stat-value" id="pattern">Analyzing...</p>
+                </div>
+                <div class="stat-card focus-stat">
+                    <h3>🎯 Focus Score</h3>
+                    <p class="stat-value" id="focusScore">100/100</p>
+                </div>
+                <div class="stat-card distraction-stat">
+                    <h3>⚠️ Distractions</h3>
+                    <p class="stat-value" id="distractionCount">0</p>
+                </div>
+            </div>
+            <div class="results-actions">
+                <button onclick="viewDashboard()" class="btn-primary">View Dashboard</button>
+                <button onclick="getRecommendations()" class="btn-secondary">Get AI Recommendations</button>
+                <button onclick="location.reload()" class="btn-outline">Retake Quiz</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{% static 'js/quiz.js' %}?v=5"></script>
+    <script>
+        // Dark mode toggle functionality
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const button = document.getElementById('dark-mode-toggle');
+            if (document.body.classList.contains('dark-mode')) {
+                button.textContent = '☀️ Light Mode';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                button.textContent = '🌙 Dark Mode';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('dark-mode-toggle').textContent = '☀️ Light Mode';
+        }
+    </script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
